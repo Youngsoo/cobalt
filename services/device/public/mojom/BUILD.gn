@@ -5,6 +5,7 @@
 import("//build/config/features.gni")
 import("//mojo/public/tools/bindings/mojom.gni")
 import("//services/device/public/cpp/compute_pressure/buildflags.gni")
+import("//build/config/lightweight.gni")
 
 mojom("mojom") {
   generate_java = true
@@ -83,6 +84,12 @@ mojom("mojom") {
       "//third_party/blink/public/test/mojom:modules_test_automation_blink",
     ]
   }
+
+  # Disable bluetooth if specified.
+  if (disable_bluetooth) {
+    sources -= [ "serial.mojom" ]
+    public_deps -= [ "//device/bluetooth/public/mojom" ]
+  }
 }
 
 mojom("device_service") {
@@ -105,6 +112,11 @@ mojom("device_service") {
 
   if (enable_compute_pressure) {
     enabled_features += [ "enable_compute_pressure" ]
+  }
+
+  # Disabled features for lightweight builds.
+  if (disable_bluetooth) {
+    enabled_features += [ "disable_bluetooth" ]
   }
 
   public_deps = [

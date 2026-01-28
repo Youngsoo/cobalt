@@ -4,6 +4,7 @@
 
 import("//build/config/c++/c++.gni")
 import("//build/config/chrome_build.gni")
+import("//build/config/lightweight.gni")
 import("//build/config/python.gni")
 import("//build/util/lastchange.gni")
 import("//build/util/process_version.gni")
@@ -536,7 +537,7 @@ component("headless_non_renderer") {
     ]
   }
 
-  if (use_dbus) {
+  if (use_dbus && !disable_bluetooth) {
     deps += [ "//device/bluetooth" ]
   }
 

@@ -60,8 +60,12 @@
 #include "content/public/browser/web_contents.h"
 #include "content/public/common/content_client.h"
 #include "crypto/hash.h"
+// Disable bluetooth when disabled.
+#include "build/lightweight_buildflags.h"
+#if !BUILDFLAG(DISABLE_BLUETOOTH)
 #include "device/bluetooth/bluetooth_adapter.h"
 #include "device/bluetooth/bluetooth_adapter_factory.h"
+#endif
 #include "device/fido/attestation_object.h"
 #include "device/fido/attestation_statement.h"
 #include "device/fido/authenticator_data.h"
@@ -1826,6 +1830,11 @@ void AuthenticatorCommonImpl::GetClientCapabilities(
 
 void AuthenticatorCommonImpl::IsHybridTransportSupported(
     base::OnceCallback<void(bool)> callback) {
+// Disable bluetooth when disabled.
+#if BUILDFLAG(DISABLE_BLUETOOTH)
+  std::move(callback).Run(false);
+  return;
+#else
   if (!device::BluetoothAdapterFactory::Get()->IsLowEnergySupported()) {
     std::move(callback).Run(false);
     return;
@@ -1835,6 +1844,7 @@ void AuthenticatorCommonImpl::IsHybridTransportSupported(
       base::BindOnce([](scoped_refptr<device::BluetoothAdapter> adapter) {
         return adapter && adapter->IsPresent();
       }).Then(std::move(callback)));
+#endif  // BUILDFLAG(DISABLE_BLUETOOTH)
 }
 
 void AuthenticatorCommonImpl::IsUvpaaAvailableInternal(
