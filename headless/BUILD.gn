@@ -543,6 +543,13 @@ component("headless_non_renderer") {
 
   configs += [ ":inside_headless_component" ]
   configs += [ ":headless_defines_config" ]
+
+  if (disable_bluetooth) {
+    sources -= [
+      "lib/browser/headless_bluetooth_delegate.cc",
+      "lib/browser/headless_bluetooth_delegate.h",
+    ]
+  }
 }
 
 group("headless_tests") {
@@ -596,6 +603,16 @@ test("headless_unittests") {
   }
 
   configs += [ ":headless_defines_config" ]
+
+  if (disable_bluetooth) {
+    sources -= [
+      "lib/browser/headless_bluetooth_delegate_unittest.cc",
+    ]
+
+    deps -= [
+      "//device/bluetooth/public/cpp",
+    ]
+  }
 }
 
 if (is_mac) {
