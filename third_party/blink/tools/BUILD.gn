@@ -106,7 +106,6 @@ if (!is_ios) {
       "//third_party/blink/public/mojom:mojom_platform_js_data_deps",
     ]
 
-    # Disable bluetooth feature.
     if (disable_bluetooth) {
       data_deps -= [
         "//device/bluetooth/public/mojom:fake_bluetooth_interfaces_js_data_deps" ]

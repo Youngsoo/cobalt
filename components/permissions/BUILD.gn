@@ -237,7 +237,6 @@ source_set("permissions") {
 
   configs += [ "//build/config/compiler:wexit_time_destructors" ]
 
-  # Disable bluetooth if specified.
   if (disable_bluetooth) {
     sources -= [
       "bluetooth_delegate_impl.cc",

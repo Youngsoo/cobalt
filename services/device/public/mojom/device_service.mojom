@@ -14,7 +14,7 @@ import "services/device/public/mojom/public_ip_address_geolocation_provider.mojo
 import "services/device/public/mojom/screen_orientation.mojom";
 import "services/device/public/mojom/sensor_provider.mojom";
 
-// If bluetooth is disabled, the serial mojom files are not imported.
+// Serial depends on Bluetooth
 [EnableIfNot=disable_bluetooth]
 import "services/device/public/mojom/serial.mojom";
 
@@ -96,7 +96,7 @@ interface DeviceService {
   BindSensorProvider(pending_receiver<SensorProvider> receiver);
 
   // binds a SerialPortManager endpoint.
-// If bluetooth is disabled, the serial is not used.
+  // Serial depends on Bluetooth
   [EnableIfNot=disable_bluetooth]
   BindSerialPortManager(pending_receiver<SerialPortManager> receiver);
 

@@ -448,7 +448,6 @@ source_set("common") {
     sources += [ "profiling_utils.cc" ]
   }
 
-  # Disable bluetooth when 'disable_bluetooth=true'.
   if (disable_bluetooth) {
     deps -= [ "//device/bluetooth" ]
   }

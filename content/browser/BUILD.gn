@@ -6,6 +6,7 @@ import("//base/allocator/partition_allocator/partition_alloc.gni")
 import("//build/buildflag_header.gni")
 import("//build/config/compiler/pgo/pgo.gni")
 import("//build/config/features.gni")
+import("//build/config/lightweight.gni")
 import("//build/config/linux/pangocairo/pangocairo.gni")
 import("//build/config/ozone.gni")
 import("//build/config/ui.gni")
@@ -27,8 +28,6 @@ import("//services/device/public/cpp/compute_pressure/buildflags.gni")
 import("//testing/libfuzzer/fuzzer_test.gni")
 import("//third_party/blink/public/public_features.gni")
 import("//tools/ipc_fuzzer/ipc_fuzzer.gni")
-
-import("//build/config/lightweight.gni")
 
 if (is_mac) {
   import("//content/public/app/mac_helpers.gni")
@@ -3711,9 +3710,6 @@ source_set("browser") {
   if (is_chromeos) {
     deps += [ "//ash/constants:constants" ]
   }
-
-  # lightweight features to reduce binary size.
-  deps += ["//build:lightweight_buildflags"]
 
   if (disable_bluetooth) {
     sources -= [

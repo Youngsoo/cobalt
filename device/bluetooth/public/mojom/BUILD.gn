@@ -5,7 +5,7 @@
 import("//mojo/public/tools/bindings/mojom.gni")
 import("//build/config/lightweight.gni")
 
-# If disable_bluetooth is true this should not be built.
+# If disable_bluetooth is true, this module should not be built.
 assert(!disable_bluetooth)
 
 mojom("mojom") {

@@ -844,7 +844,6 @@ static_library("test_support") {
     ]
   }
 
-  # Disable bluetooth related tests.
   if (disable_bluetooth) {
     sources -= [
       "../public/test/bluetooth_test_utils.cc",
@@ -2426,7 +2425,6 @@ test("content_browsertests") {
     ]
   }
 
-  # Disable bluetooth related tests.
   if (disable_bluetooth) {
     sources -= [
       "../browser/bluetooth/web_bluetooth_service_impl_browsertest.cc",
@@ -3632,7 +3630,6 @@ test("content_unittests") {
     deps += [ "//chromecast:chromecast_buildflags" ]
   }
 
-  # Disable bluetooth related tests.
   if (disable_bluetooth) {
     sources -= [
       "../browser/bluetooth/bluetooth_allowed_devices_unittest.cc",

@@ -2,6 +2,7 @@
 # Use of this source code is governed by a BSD - style license that can be
 # found in the LICENSE file.
 
+import("//build/config/lightweight.gni")
 import("//build/config/ui.gni")
 import("//content/common/features.gni")
 import("//device/vr/buildflags/buildflags.gni")
@@ -10,7 +11,6 @@ import("//ppapi/buildflags/buildflags.gni")
 import("//services/video_effects/args.gni")
 import("//third_party/protobuf/proto_library.gni")
 import("//third_party/webrtc/webrtc.gni")
-import("//build/config/lightweight.gni")
 
 if (is_android) {
   import("//build/config/android/rules.gni")
@@ -762,7 +762,6 @@ source_set("browser_sources") {
     public_deps += [ "//services/video_effects/public/mojom:mojom" ]
   }
 
-  # Disable bluetooth and serial when disabled.
   if (disable_bluetooth) {
     sources -= [
       "bluetooth_chooser.cc",
@@ -770,6 +769,8 @@ source_set("browser_sources") {
       "bluetooth_delegate.h",
       "bluetooth_scanning_prompt.cc",
       "bluetooth_scanning_prompt.h",
+
+      # Serial depends on Bluetooth
       "serial_chooser.cc",
       "serial_chooser.h",
       "serial_delegate.h",

@@ -87,7 +87,6 @@ class AggregationService;
 class AttributionManager;
 class BackgroundFetchContext;
 class BlobRegistryWrapper;
-// Disable bluetooth if specified.
 #if !BUILDFLAG(DISABLE_BLUETOOTH)
 class BluetoothAllowedDevicesMap;
 #endif
@@ -286,7 +285,6 @@ class CONTENT_EXPORT StoragePartitionImpl
   BackgroundFetchContext* GetBackgroundFetchContext();
   PaymentAppContextImpl* GetPaymentAppContext();
   BroadcastChannelService* GetBroadcastChannelService();
-  // Disable bluetooth if specified.
 #if !BUILDFLAG(DISABLE_BLUETOOTH)
   BluetoothAllowedDevicesMap* GetBluetoothAllowedDevicesMap();
 #endif
@@ -793,7 +791,6 @@ class CONTENT_EXPORT StoragePartitionImpl
   scoped_refptr<BackgroundSyncContextImpl> background_sync_context_;
   scoped_refptr<PaymentAppContextImpl> payment_app_context_;
   std::unique_ptr<BroadcastChannelService> broadcast_channel_service_;
-  // Disable bluetooth if specified.
 #if !BUILDFLAG(DISABLE_BLUETOOTH)
   std::unique_ptr<BluetoothAllowedDevicesMap> bluetooth_allowed_devices_map_;
 #endif

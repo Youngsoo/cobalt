@@ -116,7 +116,6 @@ ShellBrowserMainParts::ShellBrowserMainParts() = default;
 ShellBrowserMainParts::~ShellBrowserMainParts() = default;
 
 void ShellBrowserMainParts::PostCreateMainMessageLoop() {
-// Disable bluetooth when disabled.
 #if !BUILDFLAG(DISABLE_BLUETOOTH)
 #if BUILDFLAG(IS_CHROMEOS)
   ash::DBusThreadManager::Initialize();
@@ -217,7 +216,6 @@ void ShellBrowserMainParts::PostMainMessageLoopRun() {
 }
 
 void ShellBrowserMainParts::PostDestroyThreads() {
-// Disable bluetooth when disabled.
 #if !BUILDFLAG(DISABLE_BLUETOOTH)
 #if BUILDFLAG(IS_CHROMEOS)
   device::BluetoothAdapterFactory::Shutdown();

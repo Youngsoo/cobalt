@@ -7,8 +7,8 @@
 #include "base/containers/contains.h"
 #include "base/notreached.h"
 #include "build/build_config.h"
+#include "build/lightweight_buildflags.h"
 #include "components/device_event_log/device_event_log.h"
-// Disable bluetooth implementation.
 #if !BUILDFLAG(DISABLE_BLUETOOTH)
 #include "device/bluetooth/bluetooth_adapter_factory.h"
 #endif
@@ -87,7 +87,6 @@ std::vector<std::unique_ptr<FidoDiscoveryBase>> FidoDiscoveryFactory::Create(
         }
       }
 #endif  // BUILDFLAG(IS_WIN)
-// Disable bluetooth implementation.
 #if !BUILDFLAG(DISABLE_BLUETOOTH)
       if (device::BluetoothAdapterFactory::Get()->IsLowEnergySupported() &&
           (cable_data_.has_value() || qr_generator_key_.has_value())) {

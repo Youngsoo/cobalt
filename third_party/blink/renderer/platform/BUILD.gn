@@ -233,7 +233,6 @@ group("blink_platform_public_deps") {
         [ "//third_party/blink/public/common:font_unique_name_table_proto" ]
   }
 
-  # Disable bluetooth related implementations.
   if (disable_bluetooth) {
     public_deps -= [ "//third_party/blink/public/mojom:web_bluetooth_mojo_bindings_blink" ]
   }
@@ -1971,7 +1970,6 @@ component("platform") {
   configs -= [ "//build/config/compiler:default_symbols" ]
   configs += blink_symbols_config
 
-  # Lightweight features to reduce binary size
   if (disable_bluetooth) {
     sources -= [
       "mojo/bluetooth_mojom_traits.cc",

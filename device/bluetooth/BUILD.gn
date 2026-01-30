@@ -8,7 +8,7 @@ import("//device/bluetooth/cast_bluetooth.gni")
 import("//device/bluetooth/emulation/buildflags.gni")
 import("//build/config/lightweight.gni")
 
-# If disable_bluetooth is true this should not be built.
+# If disable_bluetooth is true, this module should not be built.
 assert(!disable_bluetooth)
 
 if (is_android) {

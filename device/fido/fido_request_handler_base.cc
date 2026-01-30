@@ -18,8 +18,8 @@
 #include "base/task/sequenced_task_runner.h"
 #include "base/time/time.h"
 #include "build/build_config.h"
+#include "build/lightweight_buildflags.h"
 #include "components/device_event_log/device_event_log.h"
-// Disable bluetooth implementation.
 #if !BUILDFLAG(DISABLE_BLUETOOTH)
 #include "device/bluetooth/bluetooth_adapter_factory.h"
 #endif
@@ -282,7 +282,6 @@ void FidoRequestHandlerBase::InitDiscoveries(
   transport_availability_callback_readiness_->num_discoveries_pending =
       discoveries_.size();
 
-// Remove bluetooth implementation if bluetooth is disabled.
 #if !BUILDFLAG(DISABLE_BLUETOOTH)
 #if BUILDFLAG(IS_MAC)
   // On recent macOS a process must have listed Bluetooth metadata in its
@@ -326,7 +325,7 @@ void FidoRequestHandlerBase::InitDiscoveries(
         base::BindOnce(&FidoRequestHandlerBase::ConstructBleAdapterPowerManager,
                        weak_factory_.GetWeakPtr()));
   }
-#endif  // !BUILDFLAG(DISABLE_BLUETOOTH)
+#endif
 
 #if BUILDFLAG(IS_MAC)
   transport_availability_info_.platform_has_biometrics =

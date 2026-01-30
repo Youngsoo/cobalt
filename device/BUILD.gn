@@ -3,9 +3,9 @@
 # found in the LICENSE file.
 
 import("//build/config/features.gni")
+import("//build/config/lightweight.gni")
 import("//device/vr/buildflags/buildflags.gni")
 import("//testing/test.gni")
-import("//build/config/lightweight.gni")
 
 if (is_android) {
   import("//build/config/android/config.gni")
@@ -482,8 +482,7 @@ test("device_unittests") {
   if (is_chromeos) {
     deps += [ "//chromeos/dbus/u2f" ]
   }
-  # Exclude bluetooth tests when 'disable_bluetooth=true'.
-  # Assume that 'disable_bluetooth' is only considered for linux.
+
   if (disable_bluetooth) {
     sources -= [
       "bluetooth/adapter_unittest.cc",

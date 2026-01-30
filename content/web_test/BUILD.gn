@@ -261,7 +261,6 @@ static_library("web_test_browser") {
     deps += [ "//ui/ozone" ]
   }
 
-  # Disable bluetooth related implementations.
   if (disable_bluetooth) {
     sources -= [
       "browser/fake_bluetooth_chooser.cc",

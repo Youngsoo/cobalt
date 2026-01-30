@@ -38,6 +38,7 @@
 #include "base/threading/sequence_local_storage_slot.h"
 #include "base/types/optional_util.h"
 #include "build/build_config.h"
+#include "build/lightweight_buildflags.h"
 #include "components/attribution_reporting/features.h"
 #include "components/leveldb_proto/public/proto_database_provider.h"
 #include "components/services/storage/privileged/cpp/bucket_client_info.h"
@@ -56,7 +57,6 @@
 #include "content/browser/background_fetch/background_fetch_context.h"
 #include "content/browser/blob_storage/blob_registry_wrapper.h"
 #include "content/browser/blob_storage/chrome_blob_storage_context.h"
-// Disable bluetooth when disabled.
 #if !BUILDFLAG(DISABLE_BLUETOOTH)
 #include "content/browser/bluetooth/bluetooth_allowed_devices_map.h"
 #endif
@@ -1421,7 +1421,6 @@ void StoragePartitionImpl::Initialize(
 
   broadcast_channel_service_ = std::make_unique<BroadcastChannelService>();
 
-  // Disable bluetooth if specified.
 #if !BUILDFLAG(DISABLE_BLUETOOTH)
   bluetooth_allowed_devices_map_ =
       std::make_unique<BluetoothAllowedDevicesMap>();
@@ -1780,7 +1779,6 @@ BroadcastChannelService* StoragePartitionImpl::GetBroadcastChannelService() {
   return broadcast_channel_service_.get();
 }
 
-// Disable bluetooth if specified.
 #if !BUILDFLAG(DISABLE_BLUETOOTH)
 BluetoothAllowedDevicesMap*
 StoragePartitionImpl::GetBluetoothAllowedDevicesMap() {
@@ -3348,7 +3346,6 @@ void StoragePartitionImpl::ResetURLLoaderFactories() {
 }
 
 void StoragePartitionImpl::ClearBluetoothAllowedDevicesMapForTesting() {
-  // Disable bluetooth if specified.
 #if !BUILDFLAG(DISABLE_BLUETOOTH)
   DCHECK(initialized_);
   bluetooth_allowed_devices_map_->Clear();

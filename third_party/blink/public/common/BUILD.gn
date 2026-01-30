@@ -82,7 +82,6 @@ component("common") {
     "//ui/events/ipc",
   ]
 
-  # Disable bluetooth if specified.
   if (disable_bluetooth) {
     public_deps -= [ "//third_party/blink/public/mojom:web_bluetooth_mojo_bindings" ]
   }
@@ -391,7 +390,6 @@ source_set("headers") {
     sources += [ "sandbox_support/sandbox_support_mac.h" ]
   }
 
-  # Disable bluetooth if specified.
   if (disable_bluetooth) {
     sources -= [
       "bluetooth/web_bluetooth_device_id.h",

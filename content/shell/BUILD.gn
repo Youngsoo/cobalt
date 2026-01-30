@@ -368,7 +368,6 @@ static_library("content_shell_lib") {
     "//v8",
   ]
 
-   # Disable bluetooth related implementations.
   if (disable_bluetooth) {
     deps -= [ "//device/bluetooth" ]
   }

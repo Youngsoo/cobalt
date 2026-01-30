@@ -17,7 +17,7 @@ if (is_ios) {
   import("//build/config/apple/mobile_config.gni")
 }
 
-# When disable_bluetooth is true, serial is not enabled.
+# Serial is not needed when Bluetooth is disabled
 is_serial_enabled_platform =
     !disable_bluetooth &&
     (is_win || ((is_linux || is_chromeos) && use_udev) || is_mac || is_android)

@@ -175,7 +175,7 @@
 #include "third_party/blink/public/mojom/render_accessibility.mojom.h"
 #include "third_party/blink/public/mojom/security_context/insecure_request_policy.mojom-forward.h"
 #include "third_party/blink/public/mojom/sensor/web_sensor_provider.mojom-forward.h"
-// Disable serial when bluetooth is disabled.
+// Serial depends on Bluetooth
 #if !BUILDFLAG(DISABLE_BLUETOOTH)
 #include "third_party/blink/public/mojom/serial/serial.mojom-forward.h"
 #endif
@@ -2093,7 +2093,7 @@ class CONTENT_EXPORT RenderFrameHostImpl
   void GetHidService(mojo::PendingReceiver<blink::mojom::HidService> receiver);
 #endif
 
-// Disable serial when bluetooth is disabled.
+// Serial depends on Bluetooth
 #if !BUILDFLAG(DISABLE_BLUETOOTH)
   void BindSerialService(
       mojo::PendingReceiver<blink::mojom::SerialService> receiver);

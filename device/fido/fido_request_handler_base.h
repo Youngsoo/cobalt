@@ -351,7 +351,6 @@ class COMPONENT_EXPORT(DEVICE_FIDO) FidoRequestHandlerBase
   const AuthenticatorMap& AuthenticatorsForTesting() {
     return active_authenticators_;
   }
-  //  Remove bluetooth implementation if bluetooth is disabled.
 #if !BUILDFLAG(DISABLE_BLUETOOTH)
   std::unique_ptr<BleAdapterManager>&
   get_bluetooth_adapter_manager_for_testing() {
@@ -430,7 +429,6 @@ class COMPONENT_EXPORT(DEVICE_FIDO) FidoRequestHandlerBase
   // versions before a request can be dispatched.
   void InitializeAuthenticatorAndDispatchRequest(
       const std::string& authenticator_id);
-// Remove bluetooth implementation if bluetooth is disabled.
 #if !BUILDFLAG(DISABLE_BLUETOOTH)
   void ConstructBleAdapterPowerManager();
 #endif
@@ -441,7 +439,6 @@ class COMPONENT_EXPORT(DEVICE_FIDO) FidoRequestHandlerBase
   raw_ptr<Observer> observer_ = nullptr;
   TransportAvailabilityInfo transport_availability_info_;
 
-// Remove bluetooth implementation if bluetooth is disabled.
 #if !BUILDFLAG(DISABLE_BLUETOOTH)
   std::unique_ptr<BleAdapterManager> bluetooth_adapter_manager_;
 #endif

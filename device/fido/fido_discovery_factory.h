@@ -172,7 +172,6 @@ class COMPONENT_EXPORT(DEVICE_FIDO) FidoDiscoveryFactory {
       cable_invalidated_pairing_callback_;
   std::optional<base::RepeatingCallback<void(cablev2::Event)>>
       cable_event_callback_;
-// Disable bluetooth implementation.
 #if !BUILDFLAG(DISABLE_BLUETOOTH)
   bool cable_must_support_ctap_ = true;
 #endif

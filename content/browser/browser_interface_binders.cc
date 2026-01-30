@@ -24,7 +24,6 @@
 #include "content/browser/attribution_reporting/attribution_internals_ui.h"
 #include "content/browser/background_fetch/background_fetch_service_impl.h"
 #include "content/browser/bad_message.h"
-// Disable bluetooth when disabled.
 #if !BUILDFLAG(DISABLE_BLUETOOTH)
 #include "content/browser/bluetooth/web_bluetooth_service_impl.h"
 #endif
@@ -141,7 +140,6 @@
 #include "third_party/blink/public/mojom/background_sync/background_sync.mojom.h"
 #include "third_party/blink/public/mojom/blob/blob_url_store.mojom.h"
 #include "third_party/blink/public/mojom/blob/file_backed_blob_factory.mojom.h"
-// Disable bluetooth when disabled.
 #if !BUILDFLAG(DISABLE_BLUETOOTH)
 #include "third_party/blink/public/mojom/bluetooth/web_bluetooth.mojom.h"
 #endif
@@ -188,7 +186,7 @@
 #include "third_party/blink/public/mojom/push_messaging/push_messaging.mojom.h"
 #include "third_party/blink/public/mojom/quota/quota_manager_host.mojom.h"
 #include "third_party/blink/public/mojom/sensor/web_sensor_provider.mojom.h"
-// Disable serial when bluetooth is disabled.
+// Serial depends on Bluetooth
 #if !BUILDFLAG(DISABLE_BLUETOOTH)
 #include "third_party/blink/public/mojom/serial/serial.mojom.h"
 #endif
@@ -951,7 +949,6 @@ void PopulateFrameBinders(RenderFrameHostImpl* host, mojo::BinderMap* map) {
         &BindWebNNContextProviderForRenderFrame, base::Unretained(host)));
   }
 
-  // Disable bluetooth when disabled.
 #if !BUILDFLAG(DISABLE_BLUETOOTH)
   map->Add<blink::mojom::WebBluetoothService>(base::BindRepeating(
       &WebBluetoothServiceImpl::BindIfAllowed, base::Unretained(host)));
@@ -1112,7 +1109,7 @@ void PopulateFrameBinders(RenderFrameHostImpl* host, mojo::BinderMap* map) {
                           base::Unretained(host)));
 #endif  // BUILDFLAG(IS_ANDROID)
 
-// Disable serial when bluetooth is disabled.
+// Serial depends on Bluetooth
 #if !BUILDFLAG(DISABLE_BLUETOOTH)
   map->Add<blink::mojom::SerialService>(base::BindRepeating(
       &RenderFrameHostImpl::BindSerialService, base::Unretained(host)));
@@ -1411,7 +1408,7 @@ void PopulateDedicatedWorkerBinders(DedicatedWorkerHost* host,
                           base::Unretained(host)));
   map->Add<blink::mojom::ReportingServiceProxy>(base::BindRepeating(
       &CreateReportingServiceProxyForDedicatedWorker, base::Unretained(host)));
-// Disable serial when bluetooth is disabled.
+// Serial depends on Bluetooth
 #if !BUILDFLAG(DISABLE_BLUETOOTH)
   map->Add<blink::mojom::SerialService>(base::BindRepeating(
       &DedicatedWorkerHost::BindSerialService, base::Unretained(host)));

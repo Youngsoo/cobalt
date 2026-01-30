@@ -30,7 +30,6 @@
 #include "services/device/public/mojom/power_monitor.mojom.h"
 #include "services/device/public/mojom/screen_orientation.mojom.h"
 #include "services/device/public/mojom/sensor_provider.mojom.h"
-// Disable serial when bluetooth is disabled.
 #if !BUILDFLAG(DISABLE_BLUETOOTH)
 #include "services/device/public/mojom/serial.mojom.h"
 #endif
@@ -227,7 +226,6 @@ class DeviceService : public mojom::DeviceService {
   void BindSensorProvider(
       mojo::PendingReceiver<mojom::SensorProvider> receiver) override;
 
-  // Disable serial when bluetooth is disabled.
 #if !BUILDFLAG(DISABLE_BLUETOOTH)
   void BindSerialPortManager(
       mojo::PendingReceiver<mojom::SerialPortManager> receiver) override;
